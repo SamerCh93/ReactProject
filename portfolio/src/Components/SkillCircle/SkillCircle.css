@@ -1,0 +1,30 @@
+.skill-circle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.skill-percentage-text {
+  fill: #ffffff;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.skill-label {
+  color: #d1d5db;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .skill-circle svg {
+    width: 120px;
+    height: 120px;
+  }
+
+  .skill-label {
+    font-size: 0.9rem;
+  }
+}

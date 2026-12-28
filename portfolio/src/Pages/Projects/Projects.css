@@ -1,0 +1,207 @@
+.projects-page {
+  min-height: calc(100vh - 80px);
+  background-color: #0a0a14;
+  padding: 60px 30px 100px;
+  text-align: center;
+}
+
+.projects-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+
+.projects-subtitle {
+  font-size: 1.05rem;
+  font-style: italic;
+  color: #9ca3af;
+  margin-bottom: 40px;
+}
+
+/* ===== Tabs ===== */
+.section-tabs {
+  max-width: 700px;
+  margin: 0 auto 50px;
+  display: flex;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 16px 10px;
+  background-color: #111827;
+  color: #d1d5db;
+  border: none;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.2s ease;
+}
+
+.tab-btn:hover {
+  color: #ffffff;
+}
+
+/* The two-color gradient blend — applied here, matching the screenshot */
+.tab-btn.active {
+  background: linear-gradient(90deg, #d6246e, #6366f1);
+  color: #ffffff;
+}
+
+/* ===== 1st Section: project grid ===== */
+.projects-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* ===== 2nd Section: contact ===== */
+.contact-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: center;
+  gap: 50px;
+  text-align: left;
+}
+
+.contact-image-wrapper {
+  display: flex;
+  justify-content: center;
+  perspective: 1200px; 
+}
+
+.contact-image-inner {
+  opacity: 0;
+  transform: translateZ(-500px) scale(0.5); 
+  filter: blur(8px);
+  transition: opacity 0.9s ease, transform 0.9s ease, filter 0.9s ease;
+}
+
+.contact-image-inner.visible {
+  opacity: 1;
+  transform: translateZ(0) scale(1); 
+  filter: blur(0);
+}
+
+.contact-image {
+  max-width: 100%;
+  width: 560px;
+  height: auto;
+}
+
+.contact-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 26px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-row {
+  display: flex;
+  gap: 18px;
+}
+
+.form-input,
+.form-textarea {
+  flex: 1;
+  padding: 16px 18px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: #9ca3af;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: #6366f1;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.form-textarea {
+  resize: vertical;
+}
+
+.send-btn {
+  align-self: flex-start;
+  padding: 14px 36px;
+  background-color: #6366f1;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.send-btn:hover {
+  background-color: #4f46e5;
+  transform: translateY(-2px);
+}
+
+/* ===== 3rd Section: about text ===== */
+.about-text-section {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.about-text {
+  font-size: 1.1rem;
+  font-style: italic;
+  color: #d1d5db;
+  line-height: 1.8;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact-section {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .contact-image-wrapper {
+    order: -1;
+  }
+
+  .form-row {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 600px) {
+  .section-tabs {
+    flex-direction: column;
+    border-radius: 16px;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
